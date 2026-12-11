@@ -154,6 +154,12 @@ tasks.register<Task>("setupNodeEverywhere") {
     dependsOn(":projectional-editor-ssr-common:kotlinNodeJsSetup")
 }
 
+// Makes `:modelix.editor:installMpsDevPlugins` work from the composite build, where a task path doesn't include
+// subprojects.
+tasks.register("installMpsDevPlugins") {
+    dependsOn(provider { subprojects.mapNotNull { it.tasks.findByName("installMpsDevPlugins") } })
+}
+
 val packageAllPlugins =
     tasks.register<Zip>("packageAllPlugins") {
         archiveBaseName = "all-editor-plugins"

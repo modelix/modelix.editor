@@ -28,6 +28,13 @@ pluginManagement {
 
 rootProject.name = "modelix.editor"
 
+// The Kotlin/JS npm resolver looks up the builds that provide JS dependencies in this build's own included builds,
+// not in the ones of the composite build. Including them here as well makes them visible to it.
+if (gradle.parent != null) {
+    file("../modelix.core").takeIf { it.isDirectory }?.let { includeBuild(it) }
+    file("../modelix.incremental").takeIf { it.isDirectory }?.let { includeBuild(it) }
+}
+
 include("editor-common-mps")
 include("kernelf-editor")
 include("kernelf-apigen")
