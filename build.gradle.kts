@@ -1,9 +1,11 @@
+import org.jetbrains.intellij.platform.gradle.extensions.IntelliJPlatformExtension
 import org.jetbrains.intellij.platform.gradle.tasks.BuildPluginTask
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinMultiplatformPluginWrapper
 import org.jetbrains.kotlin.gradle.plugin.KotlinPluginWrapper
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnLockMismatchReport
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootEnvSpec
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension
 import org.modelix.gradle.mpsplatform.copyMps
 
@@ -98,7 +100,14 @@ subprojects {
         sourceFile.copyTo(targetFile)
     }
 
-    val kotlinApiVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_1_8
+    // The Kotlin API version requires the stdlib of MPS 2025.1, but org.modelix.mps.plugin also allows MPS 2024.x.
+    plugins.withId("org.modelix.mps.plugin") {
+        extensions.configure<IntelliJPlatformExtension> {
+            pluginConfiguration.ideaVersion.sinceBuild.set("251")
+        }
+    }
+
+    val kotlinApiVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_1
     plugins.withType<JavaPlugin> {
         extensions.configure<JavaPluginExtension> {
             toolchain {
@@ -139,6 +148,9 @@ rootProject.plugins.withType(org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlu
         YarnLockMismatchReport.WARNING // NONE | FAIL
     rootProject.the<YarnRootExtension>().reportNewYarnLock = false // true
     rootProject.the<YarnRootExtension>().yarnLockAutoReplace = false // true
+    // Since 1.22.20, yarn refuses to run if the nearest package.json with a "packageManager" field asks for another
+    // package manager. build/js/package.json has none, so yarn finds the one of the pnpm workspace in the root folder.
+    rootProject.the<YarnRootEnvSpec>().version.set("1.22.19")
 }
 
 copyMps()

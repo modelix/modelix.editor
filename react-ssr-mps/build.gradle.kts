@@ -32,8 +32,8 @@ dependencies {
 
 kotlin {
     compilerOptions {
-        // MPS 2023.2 bundles Kotlin 1.8.20, see https://www.jetbrains.com/legal/third-party-software/?product=IIU&version=2023.2
-        apiVersion.set(KotlinVersion.KOTLIN_1_8)
+        // MPS 2025.1 bundles the Kotlin stdlib 2.1, and the plugins run with the stdlib bundled with MPS.
+        apiVersion.set(KotlinVersion.KOTLIN_2_1)
     }
 }
 

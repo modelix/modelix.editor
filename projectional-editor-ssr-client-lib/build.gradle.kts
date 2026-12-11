@@ -1,5 +1,6 @@
 import dev.petuska.npm.publish.task.NpmPackTask
 import org.jetbrains.kotlin.gradle.dsl.JsSourceMapEmbedMode
+import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsSetupTask
 
 plugins {
     kotlin("multiplatform")
@@ -48,6 +49,10 @@ kotlin {
 }
 
 npmPublish {
+    // The default of npm-publish 3.5.3 uses NodeJsSetupTask.destination, which was removed in Kotlin 2.4.
+    nodeHome.fileProvider(
+        tasks.named<NodeJsSetupTask>("kotlinNodeJsSetup").flatMap { it.destinationProvider.asFile },
+    )
 //    registries {
 //        register("itemis-npm-open") {
 //            uri.set("https://artifacts.itemis.cloud/repository/npm-open")
