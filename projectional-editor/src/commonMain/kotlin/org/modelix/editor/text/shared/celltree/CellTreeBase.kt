@@ -6,8 +6,8 @@ import org.modelix.editor.CellReference
 import org.modelix.editor.text.shared.celltree.CellTreeBase.CellImpl
 import org.modelix.incremental.IncrementalIndex
 import org.modelix.incremental.IncrementalList
+import org.modelix.kotlin.utils.JvmSynchronized
 import org.modelix.model.api.runSynchronized
-import kotlin.jvm.Synchronized
 
 open class CellTreeBase : IMutableCellTree {
     private val root = newCellInstance(CellInstanceId(1L), null)
@@ -138,7 +138,7 @@ open class CellTreeBase : IMutableCellTree {
             }
         }
 
-        @Synchronized
+        @JvmSynchronized
         override fun <T> setProperty(
             key: CellPropertyKey<T>,
             newValue: T,

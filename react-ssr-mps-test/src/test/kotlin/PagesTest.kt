@@ -47,7 +47,7 @@ class PagesTest {
         @JvmStatic
         fun beforeAll() {
             mps =
-                GenericContainer("modelix/mps-vnc-baseimage:0.9.4-mps2023.2")
+                GenericContainer("modelix/mps-vnc-baseimage:1.0.0-mps2025.1")
                     .withCopyFileToContainer(
                         MountableFile.forHostPath(hostPath("MODELIX_MPS_PLUGINS_PATH", "plugins")),
                         "/mps/plugins"

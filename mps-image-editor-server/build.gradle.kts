@@ -12,7 +12,7 @@ plugins {
 kotlin {
     jvmToolchain(17)
     compilerOptions {
-        apiVersion = KotlinVersion.KOTLIN_1_8
+        apiVersion = KotlinVersion.KOTLIN_2_1
     }
 }
 

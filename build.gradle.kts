@@ -1,9 +1,11 @@
+import org.jetbrains.intellij.platform.gradle.extensions.IntelliJPlatformExtension
 import org.jetbrains.intellij.platform.gradle.tasks.BuildPluginTask
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinMultiplatformPluginWrapper
 import org.jetbrains.kotlin.gradle.plugin.KotlinPluginWrapper
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnLockMismatchReport
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootEnvSpec
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension
 import org.modelix.gradle.mpsplatform.copyMps
 
@@ -64,7 +66,6 @@ subprojects {
 
     repositories {
         maven { url = uri("https://artifacts.itemis.cloud/repository/maven-mps/") }
-        maven { url = uri("https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven") }
         mavenCentral()
         mavenLocal()
     }
@@ -99,7 +100,34 @@ subprojects {
         sourceFile.copyTo(targetFile)
     }
 
-    val kotlinApiVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_1_8
+    // The Kotlin API version requires the stdlib of MPS 2025.1, but org.modelix.mps.plugin also allows MPS 2024.x.
+    plugins.withId("org.modelix.mps.plugin") {
+        extensions.configure<IntelliJPlatformExtension> {
+            pluginConfiguration.ideaVersion.sinceBuild.set("251")
+        }
+
+        // MPS loads some classes of the stdlib, like kotlin.time.Duration, from its own stdlib 2.1, even for a plugin
+        // that bundles a newer one. The bundled stdlib has to work with them, which 2.3 and newer don't, because they
+        // call internal members of Duration that 2.1 doesn't have. kotlin-reflect has to match the stdlib.
+        val pluginClasspaths =
+            setOf(
+                "compileClasspath",
+                "runtimeClasspath",
+                "intellijPlatformRuntimeClasspath",
+                "intellijPlatformSandboxRuntimeClasspath",
+            )
+        configurations.matching { it.name in pluginClasspaths }.configureEach {
+            resolutionStrategy.eachDependency {
+                if (requested.group == "org.jetbrains.kotlin" &&
+                    (requested.name.startsWith("kotlin-stdlib") || requested.name == "kotlin-reflect")
+                ) {
+                    useVersion("2.2.21")
+                }
+            }
+        }
+    }
+
+    val kotlinApiVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_1
     plugins.withType<JavaPlugin> {
         extensions.configure<JavaPluginExtension> {
             toolchain {
@@ -140,6 +168,9 @@ rootProject.plugins.withType(org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlu
         YarnLockMismatchReport.WARNING // NONE | FAIL
     rootProject.the<YarnRootExtension>().reportNewYarnLock = false // true
     rootProject.the<YarnRootExtension>().yarnLockAutoReplace = false // true
+    // Since 1.22.20, yarn refuses to run if the nearest package.json with a "packageManager" field asks for another
+    // package manager. build/js/package.json has none, so yarn finds the one of the pnpm workspace in the root folder.
+    rootProject.the<YarnRootEnvSpec>().version.set("1.22.19")
 }
 
 copyMps()
@@ -153,6 +184,12 @@ tasks.register<Task>("setupNodeEverywhere") {
     dependsOn(":projectional-editor-ssr-client:kotlinNodeJsSetup")
     dependsOn(":projectional-editor-ssr-client-lib:kotlinNodeJsSetup")
     dependsOn(":projectional-editor-ssr-common:kotlinNodeJsSetup")
+}
+
+// Makes `:modelix.editor:installMpsDevPlugins` work from the composite build, where a task path doesn't include
+// subprojects.
+tasks.register("installMpsDevPlugins") {
+    dependsOn(provider { subprojects.mapNotNull { it.tasks.findByName("installMpsDevPlugins") } })
 }
 
 val packageAllPlugins =
