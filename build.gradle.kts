@@ -105,6 +105,26 @@ subprojects {
         extensions.configure<IntelliJPlatformExtension> {
             pluginConfiguration.ideaVersion.sinceBuild.set("251")
         }
+
+        // MPS loads some classes of the stdlib, like kotlin.time.Duration, from its own stdlib 2.1, even for a plugin
+        // that bundles a newer one. The bundled stdlib has to work with them, which 2.3 and newer don't, because they
+        // call internal members of Duration that 2.1 doesn't have. kotlin-reflect has to match the stdlib.
+        val pluginClasspaths =
+            setOf(
+                "compileClasspath",
+                "runtimeClasspath",
+                "intellijPlatformRuntimeClasspath",
+                "intellijPlatformSandboxRuntimeClasspath",
+            )
+        configurations.matching { it.name in pluginClasspaths }.configureEach {
+            resolutionStrategy.eachDependency {
+                if (requested.group == "org.jetbrains.kotlin" &&
+                    (requested.name.startsWith("kotlin-stdlib") || requested.name == "kotlin-reflect")
+                ) {
+                    useVersion("2.2.21")
+                }
+            }
+        }
     }
 
     val kotlinApiVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_1
