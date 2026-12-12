@@ -1,5 +1,59 @@
 # Changelog
 
+## [3.0.0](https://github.com/modelix/modelix.editor/compare/2.0.1...3.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* MPS 2024.1 and 2024.3 are not supported anymore.
+
+### Features
+
+* **projectional-editor:** cell parameters for notation components ([bd43a50](https://github.com/modelix/modelix.editor/commit/bd43a50f22f8e4fac1aa0fe96ed3c5d9947f664c))
+* **projectional-editor:** context actions menu for adding node attributes ([f072211](https://github.com/modelix/modelix.editor/commit/f07221107807ac6c35664414e8e2f4064dd66398))
+* **projectional-editor:** fit the context actions menu into the visible part of the editor ([31eadb1](https://github.com/modelix/modelix.editor/commit/31eadb1643fc104a6b251261c5ff3c7220475b32))
+* **projectional-editor:** MPS intentions in the context actions menu ([fa2f74d](https://github.com/modelix/modelix.editor/commit/fa2f74d07e4a81b2fba33fb809240ab0a0f09ab5))
+* **projectional-editor:** notations for the node attributes of baseLanguage ([8af1936](https://github.com/modelix/modelix.editor/commit/8af1936ed3cc2cbd67d2b5dc16370e0ad1d483a3))
+* **projectional-editor:** operator precedence declared in the notation ([2009dfd](https://github.com/modelix/modelix.editor/commit/2009dfd4f02245a31393d1e216f4349d9d93473b))
+* **projectional-editor:** quick fixes of the model checker in the context actions menu ([279065f](https://github.com/modelix/modelix.editor/commit/279065f75153e3644d75916d9de1cf48252383f3))
+* **projectional-editor:** support node attributes ([dd75166](https://github.com/modelix/modelix.editor/commit/dd7516617a44aab69cab6d09f25dcfc0a6dfa868))
+* **projectional-editor:** support node attributes ([e7ac2b9](https://github.com/modelix/modelix.editor/commit/e7ac2b9f39483deba619312a9f80bfe15914e666))
+* **projectional-editor:** type code the way it is written in a text editor ([810bee8](https://github.com/modelix/modelix.editor/commit/810bee8569324825bcf2fc086648c8293f752019))
+
+
+### Bug Fixes
+
+* **deps:** update dependency com.microsoft.playwright:playwright to v1.64.0 ([#610](https://github.com/modelix/modelix.editor/issues/610)) ([2d2eef7](https://github.com/modelix/modelix.editor/commit/2d2eef7761f641dbf13f3d05888f06af5184765c))
+* **deps:** update modelixbuildtools to v2.1.1 ([#599](https://github.com/modelix/modelix.editor/issues/599)) ([7ac3ec7](https://github.com/modelix/modelix.editor/commit/7ac3ec73e414fd3215e30a80af32132ec946e91d))
+* **deps:** update pnpm to v11.28.11 ([#607](https://github.com/modelix/modelix.editor/issues/607)) ([5beba38](https://github.com/modelix/modelix.editor/commit/5beba38d33e1dc87c603bc6b1146b0e08ce8d132))
+* **deps:** update pnpm to v11.28.6 ([#600](https://github.com/modelix/modelix.editor/issues/600)) ([3832de7](https://github.com/modelix/modelix.editor/commit/3832de763e830632a815b5adc08d4bf317215eaa))
+* **deps:** update pnpm to v11.28.8 ([#604](https://github.com/modelix/modelix.editor/issues/604)) ([1697b93](https://github.com/modelix/modelix.editor/commit/1697b931e21b58d185e31efc02600f0df0a93a3d))
+* **deps:** update pnpm to v11.28.9 ([#605](https://github.com/modelix/modelix.editor/issues/605)) ([99d254d](https://github.com/modelix/modelix.editor/commit/99d254dda753b6af8a4ab5f12abdb2c533eb979c))
+* **mps-plugin:** bundle the Kotlin stdlib 2.2 with the plugins ([658fa6f](https://github.com/modelix/modelix.editor/commit/658fa6f809c56fcdfe5f6efc2eaeb87945007da3))
+* **mps-plugin:** don't block the MPS shutdown while a web editor page is open ([288fecf](https://github.com/modelix/modelix.editor/commit/288fecfb9fe20b1b8c31577b29c25e61110be885))
+* **mps-plugin:** don't check a deleted node as a root node ([a194e60](https://github.com/modelix/modelix.editor/commit/a194e604672633c03acfabba4739061da7bfddab))
+* **mps-plugin:** every child of a wrapped node has a containment link ([1acb465](https://github.com/modelix/modelix.editor/commit/1acb465947b0b62f34e46829721b4cfbf8f9ee88))
+* **mps-plugin:** offer only the concepts of the languages a model uses ([72d8a0c](https://github.com/modelix/modelix.editor/commit/72d8a0c0c58d28748917d9da3023f663885de227))
+* **mps-plugin:** support user objects, setReference and broken references on wrapped nodes ([36825c5](https://github.com/modelix/modelix.editor/commit/36825c5c17afdc1ef0beaf2242d48b3621001dc6))
+* **mps-plugin:** the containment link of a wrapped node is the one MPS uses ([d3f59cb](https://github.com/modelix/modelix.editor/commit/d3f59cb6a657f4acfa4f54d822fcfb09b931a0b2))
+* **mps-plugin:** write a reference target as its MPS presentation ([7f275cc](https://github.com/modelix/modelix.editor/commit/7f275cccdfd93948c6bd0c43accecdb85a169728))
+* **projectional-editor:** keep side transforms when the completion pattern changes ([6632a57](https://github.com/modelix/modelix.editor/commit/6632a5741fb50ac8efb15426491bee762e11ce11))
+
+
+### Performance Improvements
+
+* **projectional-editor:** run the MPS model checkers in the background ([daa49d7](https://github.com/modelix/modelix.editor/commit/daa49d7e9b1ff50e4f33dd2580221e84c62029fc))
+
+
+### Code Refactoring
+
+* **projectional-editor:** share baseLanguage wrappers with cell parameters ([6866816](https://github.com/modelix/modelix.editor/commit/68668161d62de900247fcd8a2b4c943954a8f726))
+
+
+### Build System
+
+* Kotlin 2.4 and modelix.core 21 ([58b73e8](https://github.com/modelix/modelix.editor/commit/58b73e8883673a7c10723faf32c73861b814ca49))
+
 ## [2.0.1](https://github.com/modelix/modelix.editor/compare/2.0.0...2.0.1) (2026-10-09)
 
 
